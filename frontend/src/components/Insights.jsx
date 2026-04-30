@@ -2,9 +2,9 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useSelector } from 'react-redux';
 import { io } from 'socket.io-client';
+import { API_URL, SOCKET_SERVER_URL } from '../config/api';
 
-const API_URL = 'http://localhost:5000/api/analytics';
-const SOCKET_SERVER_URL = 'http://localhost:5000';
+const ANALYTICS_API_URL = `${API_URL}/analytics`;
 
 function Insights() {
   const [insights, setInsights] = useState({
@@ -19,7 +19,7 @@ function Insights() {
 
   const fetchInsights = async () => {
     try {
-      const response = await axios.get(API_URL, {
+      const response = await axios.get(ANALYTICS_API_URL, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setInsights(response.data);

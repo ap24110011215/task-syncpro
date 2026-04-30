@@ -1,7 +1,8 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
+import { API_URL } from '../config/api';
 
-const API_URL = 'http://localhost:5000/api/tasks/';
+const TASK_API_URL = `${API_URL}/tasks/`;
 
 // Helper to get auth token
 const getConfig = (thunkAPI) => {
@@ -15,7 +16,7 @@ const getConfig = (thunkAPI) => {
 
 export const getTasks = createAsyncThunk('tasks/getAll', async (_, thunkAPI) => {
   try {
-    const response = await axios.get(API_URL, getConfig(thunkAPI));
+    const response = await axios.get(TASK_API_URL, getConfig(thunkAPI));
     return response.data;
   } catch (error) {
     const message = (error.response && error.response.data && error.response.data.message) || error.message || error.toString();
@@ -25,7 +26,7 @@ export const getTasks = createAsyncThunk('tasks/getAll', async (_, thunkAPI) => 
 
 export const createTask = createAsyncThunk('tasks/create', async (taskData, thunkAPI) => {
   try {
-    const response = await axios.post(API_URL, taskData, getConfig(thunkAPI));
+    const response = await axios.post(TASK_API_URL, taskData, getConfig(thunkAPI));
     return response.data;
   } catch (error) {
     const message = (error.response && error.response.data && error.response.data.message) || error.message || error.toString();
@@ -35,7 +36,7 @@ export const createTask = createAsyncThunk('tasks/create', async (taskData, thun
 
 export const updateTask = createAsyncThunk('tasks/update', async (taskData, thunkAPI) => {
   try {
-    const response = await axios.put(API_URL + taskData._id, taskData, getConfig(thunkAPI));
+    const response = await axios.put(TASK_API_URL + taskData._id, taskData, getConfig(thunkAPI));
     return response.data;
   } catch (error) {
     const message = (error.response && error.response.data && error.response.data.message) || error.message || error.toString();
@@ -45,7 +46,7 @@ export const updateTask = createAsyncThunk('tasks/update', async (taskData, thun
 
 export const deleteTask = createAsyncThunk('tasks/delete', async (id, thunkAPI) => {
   try {
-    await axios.delete(API_URL + id, getConfig(thunkAPI));
+    await axios.delete(TASK_API_URL + id, getConfig(thunkAPI));
     return id;
   } catch (error) {
     const message = (error.response && error.response.data && error.response.data.message) || error.message || error.toString();

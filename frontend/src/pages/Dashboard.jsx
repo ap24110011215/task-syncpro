@@ -8,8 +8,7 @@ import TaskForm from '../components/TaskForm';
 import TaskItem from '../components/TaskItem';
 import Insights from '../components/Insights';
 import { FiLogOut } from 'react-icons/fi';
-
-const SOCKET_SERVER_URL = 'http://localhost:5000';
+import { SOCKET_SERVER_URL } from '../config/api';
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -68,7 +67,7 @@ function Dashboard() {
       {/* Navbar */}
       <header className="bg-white shadow-sm sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-          <h1 className="text-2xl font-bold text-gray-800">MechaFind SaaS</h1>
+          <h1 className="text-2xl font-bold text-gray-800">TaskSync Pro</h1>
           <div className="flex items-center space-x-4">
             <span className="text-sm text-gray-600 hidden sm:block">Welcome, {user?.name}</span>
             <button

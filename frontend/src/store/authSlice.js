@@ -1,7 +1,8 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
+import { API_URL } from '../config/api';
 
-const API_URL = 'http://localhost:5000/api/auth/';
+const AUTH_API_URL = `${API_URL}/auth/`;
 
 const user = JSON.parse(localStorage.getItem('user'));
 const token = localStorage.getItem('token');
@@ -19,7 +20,7 @@ export const register = createAsyncThunk(
   'auth/register',
   async (userData, thunkAPI) => {
     try {
-      const response = await axios.post(API_URL + 'register', userData);
+      const response = await axios.post(AUTH_API_URL + 'register', userData);
       if (response.data) {
         localStorage.setItem('user', JSON.stringify(response.data.user));
         localStorage.setItem('token', response.data.token);
@@ -39,7 +40,7 @@ export const login = createAsyncThunk(
   'auth/login',
   async (userData, thunkAPI) => {
     try {
-      const response = await axios.post(API_URL + 'login', userData);
+      const response = await axios.post(AUTH_API_URL + 'login', userData);
       if (response.data) {
         localStorage.setItem('user', JSON.stringify(response.data.user));
         localStorage.setItem('token', response.data.token);
